@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Timer</title>
+    <style>
+ body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:#f0f4f8;
+    font-family:Arial,sans-serif;
+}
+
+.container{
+    background:white;
+    padding:40px;
+    border-radius:15px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.2);
+    text-align:center;
+}
+
+#timer{
+    font-size:50px;
+    color:#0077cc;
+    margin-bottom:20px;
+    font-weight:bold;
+}
+
+button{
+    padding:10px 20px;
+    margin:5px;
+    font-size:16px;
+    cursor:pointer;
+    border:none;
+    border-radius:5px;
+    background:#0077cc;
+    color:white;
+}
+
+button:hover{
+    background:#005fa3;
+}
+    </style>
+</head>
+<body>
+
+   <body>
+
+<div class="container">
+
+    <div id="timer">00:00:00</div>
+
+    <button onclick="startTimer()">Start</button>
+    <button onclick="stopTimer()">Stop</button>
+    <button onclick="resetTimer()">Reset</button>
+
+</div>
+
+    <script>
+
+        let hours = 0;
+        let minutes = 0;
+        let seconds = 0;
+
+        let timer;
+
+        function startTimer(){
+
+            if(timer){
+                return;
+            }
+
+            timer = setInterval(function(){
+
+                seconds++;
+
+                if(seconds > 59){
+                    seconds = 0;
+                    minutes++;
+                }
+
+                if(minutes > 59){
+                    minutes = 0;
+                    hours++;
+                }
+
+                let h = String(hours).padStart(2,'0');
+                let m = String(minutes).padStart(2,'0');
+                let s = String(seconds).padStart(2,'0');
+
+                document.getElementById("timer").innerHTML =
+                h + ":" + m + ":" + s;
+
+            },1000);
+        }
+
+        function stopTimer(){
+            clearInterval(timer);
+            timer = null;
+        }
+
+        function resetTimer(){
+
+            clearInterval(timer);
+            timer = null;
+
+            hours = 0;
+            minutes = 0;
+            seconds = 0;
+
+            document.getElementById("timer").innerHTML =
+            "00:00:00";
+        }
+
+    </script>
+
+</body>
+</html>

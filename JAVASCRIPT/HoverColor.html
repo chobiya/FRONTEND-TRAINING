@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<div id="box"
+style="width:200px;height:200px;background:red;">
+</div>
+
+<script>
+let box = document.getElementById("box");
+
+box.addEventListener("mouseenter", function() {
+    box.style.background = "green";
+});
+
+box.addEventListener("mouseleave", function() {
+    box.style.background = "red";
+});
+</script>
+
+</body>
+</html>

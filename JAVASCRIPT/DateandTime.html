@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2 id="datetime"></h2>
+
+<script>
+setInterval(function() {
+    let now = new Date();
+    document.getElementById("datetime").innerHTML =
+        now.toLocaleDateString() + " " + now.toLocaleTimeString();
+}, 1000);
+</script>
+
+</body>
+</html>

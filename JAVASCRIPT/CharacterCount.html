@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<textarea id="txt" rows="5" cols="30"></textarea>
+<p>Characters: <span id="count">0</span></p>
+
+<script>
+document.getElementById("txt").addEventListener("input", function() {
+    document.getElementById("count").innerHTML = this.value.length;
+});
+</script>
+
+</body>
+</html>
